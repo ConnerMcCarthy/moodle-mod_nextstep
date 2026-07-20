@@ -10,11 +10,12 @@ define(['core_courseformat/courseeditor'], function(CourseEditor) {
 
     var selectorsForCmid = function(cmid) {
         return [
-            '[data-id="' + cmid + '"]',
             '#module-' + cmid,
             '[id="module-' + cmid + '"]',
+            '[data-for="cmitem"][data-id="' + cmid + '"]',
             '.activity[data-id="' + cmid + '"]',
-            '.course-content [data-cmid="' + cmid + '"]'
+            '.course-content [data-cmid="' + cmid + '"]',
+            '[data-id="' + cmid + '"]'
         ];
     };
 
@@ -23,7 +24,7 @@ define(['core_courseformat/courseeditor'], function(CourseEditor) {
         for (var i = 0; i < selectors.length; i++) {
             var el = document.querySelector(selectors[i]);
             if (el) {
-                return el;
+                return el.closest('[data-for="cmitem"], .activity, li.activity, #module-' + cmid) || el;
             }
         }
         return null;

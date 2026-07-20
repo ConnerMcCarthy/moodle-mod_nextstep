@@ -63,8 +63,46 @@ function nextstep_get_coursemodule_info($coursemodule): ?cached_cm_info {
     return $info;
 }
 
+function nextstep_get_highlight_cmid(): int {
+    global $PAGE;
+
+    if (empty($PAGE) || empty($PAGE->url)) {
+        return 0;
+    }
+
+    $courseviewurl = new moodle_url('/course/view.php');
+    if (!$PAGE->url->compare($courseviewurl, URL_MATCH_BASE)) {
+        return 0;
+    }
+
+    return optional_param('nextcmid', 0, PARAM_INT);
+}
+
+/**
+ * Loads highlight styles early enough for the course page.
+ */
+function mod_nextstep_before_standard_html_head(): string {
+    global $PAGE;
+
+    if (nextstep_get_highlight_cmid() > 0) {
+        $PAGE->requires->css(new moodle_url('/mod/nextstep/styles.css'));
+    }
+
+    return '';
+}
+
 /**
  * Loads course-page highlight JS when a nextcmid parameter is present.
  */
-// Intentionally no course-page callback hooks. Highlighting is handled by
-// redirecting to #module-<cmid> and CSS :target for broad compatibility.
+function mod_nextstep_before_footer(): string {
+    global $PAGE;
+
+    $nextcmid = nextstep_get_highlight_cmid();
+    if ($nextcmid <= 0) {
+        return '';
+    }
+
+    $PAGE->requires->js_call_amd('mod_nextstep/highlight', 'init', [$nextcmid]);
+
+    return '';
+}

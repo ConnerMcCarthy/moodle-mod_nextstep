@@ -35,7 +35,8 @@ class next_finder {
                 continue;
             }
 
-            if (self::is_resource_like_module($cm->modname)) {
+            // Labels are display-only and should not be treated as a "next" destination.
+            if (self::is_nonactionable_module($cm->modname)) {
                 continue;
             }
 
@@ -72,8 +73,7 @@ class next_finder {
         return array_values(array_unique($items));
     }
 
-    private static function is_resource_like_module(string $modname): bool {
-        $resourcelikes = ['book', 'folder', 'imscp', 'label', 'page', 'resource', 'url'];
-        return in_array($modname, $resourcelikes, true);
+    private static function is_nonactionable_module(string $modname): bool {
+        return $modname === 'label';
     }
 }
