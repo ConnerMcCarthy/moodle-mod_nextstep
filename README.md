@@ -30,6 +30,11 @@ If no suitable incomplete activity is found, it returns the learner to the cours
 
 The activity-type filter accepts Moodle module names such as `assign,quiz,forum`.
 
+## Backup and restore
+
+Courses that use this activity can be backed up, restored and copied. The activity's settings and
+description are included; it stores no learner data.
+
 ## Repository layout
 
 This repository is the plugin itself, so the Moodle plugin files live at the repo root.
